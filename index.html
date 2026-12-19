@@ -6,7 +6,7 @@
 <title>YONGART DESIGNER | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050A2E;--panel:#0A113F;--orange:#ff6b24;--white:#f5f5f5;--muted:#aaa}
+:root{--bg:#050A2E;--panel:#0A113F;--orange:#ff6b24;--red:#ff2222;--white:#f5f5f5;--muted:#aaa}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6}
@@ -15,16 +15,16 @@ a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:10;background:#050A2Eee;border-bottom:1px solid #292929}
 nav{height:75px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:700 24px 'Space Grotesk';letter-spacing:2px}
-.logo span{color:var(--orange)}
+.logo span{color:var(--red)}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-size:13px;color:#ccc}
-.nav-links a:hover{color:var(--orange)}
+.nav-links a:hover{color:var(--red)}
 .btn{display:inline-block;padding:13px 22px;background:var(--orange);color:#111;font-weight:700;border-radius:3px;transition:.3s}
 .btn:hover{background:#ff914e;transform:translateY(-3px)}
 .hero{min-height:650px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px;padding:70px 0}
-.tag{color:var(--orange);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
+.tag{color:var(--red);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
 h1{font:700 clamp(48px,7vw,85px)/1.05 'Space Grotesk';margin:25px 0;letter-spacing:-3px}
-h1 span{color:var(--orange)}
+h1 span{color:var(--red)}
 .hero p{color:var(--muted);max-width:540px}
 .buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:30px}
 .btn-outline{display:inline-block;padding:12px 22px;border:1px solid var(--orange);border-radius:3px}
@@ -32,9 +32,9 @@ h1 span{color:var(--orange)}
 .hero-art img{width:100%;height:100%;object-fit:cover}
 section{padding:95px 0;border-top:1px solid #222}
 .section-title{margin-bottom:40px}
-.section-title small{color:var(--orange);letter-spacing:3px;text-transform:uppercase}
+.section-title small{color:var(--red);letter-spacing:3px;text-transform:uppercase}
 .section-title h2{font:700 clamp(35px,5vw,55px) 'Space Grotesk';margin-top:10px}
-.section-title h2 span{color:var(--orange)}
+.section-title h2 span{color:var(--red)}
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .project{background:var(--panel);border:1px solid #292929;transition:.3s;cursor:pointer}
 .project:hover{transform:translateY(-6px);border-color:var(--orange)}
@@ -45,7 +45,7 @@ section{padding:95px 0;border-top:1px solid #222}
 .project:nth-child(5) .project-image{background:linear-gradient(135deg,#333,#090909)}
 .project:nth-child(6) .project-image{background:linear-gradient(135deg,#501d0c,#ff782d)}
 .project-info{padding:20px}
-.project-info small{color:var(--orange)}
+.project-info small{color:var(--red)}
 .project-info h3{margin:7px 0;font-family:'Space Grotesk'}
 .project-info p{color:var(--muted);font-size:13px}
 .voir-plus{font-size:12px;color:#fff;background:var(--orange);padding:6px 10px;border-radius:3px;display:inline-block;margin-top:10px;font-weight:700}
@@ -57,18 +57,18 @@ section{padding:95px 0;border-top:1px solid #222}
 .skills span{border:1px solid #333;padding:9px 13px;font-size:12px}
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .service{padding:25px 20px;background:var(--panel);border:1px solid #292929}
-.service small{color:var(--orange)}
+.service small{color:var(--red)}
 .service h3{margin:25px 0 10px;font-family:'Space Grotesk'}
 .service p{font-size:13px;color:var(--muted)}
 .contact{padding:55px;background:linear-gradient(110deg,#25150e,#111);border:1px solid #4b2b1c;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .contact h2{font:700 clamp(35px,5vw,55px) 'Space Grotesk';margin:15px 0}
-.contact h2 span{color:var(--orange)}
+.contact h2 span{color:var(--red)}
 .contact p{color:var(--muted);max-width:500px}
 footer{padding:30px 0;text-align:center;color:#777;font-size:12px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;overflow:auto;padding:20px}
 .modal-box{max-width:900px;margin:30px auto;background:#111;border-radius:10px;padding:20px}
 .modal-box h2{font-family:'Space Grotesk';margin-bottom:15px}
-.modal-box h2 span{color:var(--orange)}
+.modal-box h2 span{color:var(--red)}
 .galerie{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .galerie img{width:100%;height:280px;object-fit:cover;border-radius:8px;background:#222}
 .close-btn{float:right;background:var(--orange);border:none;color:#111;font-weight:700;padding:8px 14px;border-radius:5px;cursor:pointer;font-size:16px}
@@ -88,7 +88,7 @@ footer{padding:30px 0;text-align:center;color:#777;font-size:12px}
 <a href="#services">Services</a>
 <a href="#contact">Contact</a>
 </div>
-<a href="#contact" class="btn">Mon contacter ↗</a>
+<a href="#contact" class="btn">Me contacter ↗</a>
 </nav>
 </div>
 </header>
@@ -149,11 +149,11 @@ footer{padding:30px 0;text-align:center;color:#777;font-size:12px}
 <footer><div class="container">YONGART DESIGNER © 2026 — Votre vision, mon design.</div></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close-btn" onclick="fermer()">X Fermer</button><h2 id="titre-galerie">Photos <span>.</span></h2><div class="galerie" id="galerie"></div></div></div>
 <script>
-var photos={branding:["branding1.jpg","branding2.jpg","branding3.jpg"],print:["print1.jpg","print2.jpg","print3.jpg"],social:["social1.jpg","social2.jpg","social3.jpg"],music:["music1.jpg","music2.jpg","music3.jpg"],photo:["photo1.jpg","photo2.jpg","photo3.jpg"],creative:["creative1.jpg","creative2.jpg","creative3.jpg"]};
+var photos={branding:["branding1.jpg","branding2.jpg","branding3.jpg"],print:["print1.jpg","print2.jpg","print3.jpg"],social:["social1.jpg","social2.jpg","social3.jpg"],music:["music1.jpg","music2.jpg","music3.jpg","music4.jpg","music5.jpg","music6.jpg","music7.jpg","music8.jpg","music9.jpg","music10.jpg","music11.jpg","music12.jpg","music13.jpg","music14.jpg","music15.jpg","music16.jpg","music17.jpg","music18.jpg"],photo:["photo1.jpg","photo2.jpg","photo3.jpg"],creative:["creative1.jpg","creative2.jpg","creative3.jpg"]};
 var titres={branding:"BRANDING",print:"PRINT DESIGN",social:"SOCIAL MEDIA",music:"MUSIC ART",photo:"PHOTO",creative:"CREATIVE"};
 function ouvrir(type){document.getElementById('titre-galerie').innerHTML=titres[type]+' <span>.</span>';var html="";photos[type].forEach(function(src){html+='<img src="'+src+'" alt="'+type+'">';});document.getElementById('galerie').innerHTML=html;document.getElementById('modal').style.display='block';}
 function fermer(){document.getElementById('modal').style.display='none';}
 document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal'){fermer();}});
 </script>
 </body>
-  </html>
+</html>
