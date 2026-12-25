@@ -70,13 +70,17 @@ footer{padding:30px 0;text-align:center;color:#777;font-size:12px}
 .modal-box h2{font-family:'Space Grotesk';margin-bottom:15px}
 .modal-box h2 span{color:var(--red)}
 .galerie{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#222;display:block}
+.galerie img{width:100%;aspect-ratio:4/3 !important;object-fit:cover;border-radius:8px;background:#222;display:block;cursor:zoom-in}
 .galerie-18{grid-template-columns:repeat(5,1fr);gap:12px}
-.galerie-18 img{aspect-ratio:4/3}
+.galerie-18 img{aspect-ratio:4/3 !important}
 .galerie-18 img:nth-child(16){grid-column:2}
 .close-btn{float:right;background:var(--orange);border:none;color:#111;font-weight:700;padding:8px 14px;border-radius:5px;cursor:pointer;font-size:16px}
+/* PHOTO EN GRAND QUAND ON CLIQUE */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:1000;place-items:center;padding:20px}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:10px}
+.lightbox .close-light{position:absolute;top:15px;right:15px;background:var(--orange);border:none;color:#111;font-weight:700;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:16px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.buttons{justify-content:center}.projects{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.about{gap:30px}.galerie-18{grid-template-columns:repeat(3,1fr)}.galerie-18 img:nth-child(16){grid-column:auto}}
-@media(max-width:600px){.nav-links{gap:10px}.nav-links a{font-size:10px}nav>.btn{display:none}.hero{min-height:auto}.hero-art{width:250px}.projects{grid-template-columns:1fr}.about{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.contact{padding:30px 20px;display:block}.contact .btn{margin-top:20px}.galerie{grid-template-columns:1fr}.galerie-18{grid-template-columns:repeat(2,1fr)}.galerie-18 img:nth-child(16){grid-column:auto}}
+@media(max-width:600px){.nav-links{gap:10px}.nav-links a{font-size:10px}nav>.btn{display:none}.hero{min-height:auto}.hero-art{width:250px}.projects{grid-template-columns:1fr}.about{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.contact{padding:30px 20px;display:block}.contact .btn{margin-top:20px}.galerie{grid-template-columns:1fr 1fr}.galerie-18{grid-template-columns:repeat(2,1fr)}.galerie-18 img:nth-child(16){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -151,11 +155,14 @@ footer{padding:30px 0;text-align:center;color:#777;font-size:12px}
 </main>
 <footer><div class="container">YONGART DESIGNER © 2026 — Votre vision, mon design.</div></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close-btn" onclick="fermer()">X Fermer</button><h2 id="titre-galerie">Photos <span>.</span></h2><div class="galerie" id="galerie"></div></div></div>
+<div class="lightbox" id="lightbox" onclick="fermerLightbox()"><button class="close-light" onclick="fermerLightbox()">X Fermer</button><img id="lightbox-img" src="" alt="Photo en grand"></div>
 <script>
 var photos={branding:["branding1.jpg","branding2.jpg","branding3.jpg"],print:["print1.jpg","print2.jpg","print3.jpg"],social:["social1.jpg","social2.jpg","social3.jpg"],music:["music1.jpg","music2.jpg","music3.jpg","music4.jpg","music5.jpg","music6.jpg","music7.jpg","music8.jpg","music9.jpg","music10.jpg","music11.jpg","music12.jpg","music13.jpg","music14.jpg","music15.jpg","music16.jpg","music17.jpg","music18.jpg"],photo:["photo1.jpg","photo2.jpg","photo3.jpg"],creative:["creative1.jpg","creative2.jpg","creative3.jpg"]};
 var titres={branding:"BRANDING",print:"PRINT DESIGN",social:"SOCIAL MEDIA",music:"MUSIC ART",photo:"PHOTO",creative:"CREATIVE"};
-function ouvrir(type){document.getElementById('titre-galerie').innerHTML=titres[type]+' <span>.</span>';var html="";photos[type].forEach(function(src){html+='<img src="'+src+'" alt="'+type+'">';});var g=document.getElementById('galerie');g.innerHTML=html;g.className='galerie'+(photos[type].length===18?' galerie-18':'');document.getElementById('modal').style.display='block';}
+function ouvrir(type){document.getElementById('titre-galerie').innerHTML=titres[type]+' <span>.</span>';var html="";photos[type].forEach(function(src){html+='<img src="'+src+'" alt="'+type+'" onclick="agrandir(\''+src+'\')">';});var g=document.getElementById('galerie');g.innerHTML=html;g.className='galerie'+(photos[type].length===18?' galerie-18':'');document.getElementById('modal').style.display='block';}
 function fermer(){document.getElementById('modal').style.display='none';}
+function agrandir(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').style.display='grid';}
+function fermerLightbox(){document.getElementById('lightbox').style.display='none';}
 document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal'){fermer();}});
 </script>
 </body>
